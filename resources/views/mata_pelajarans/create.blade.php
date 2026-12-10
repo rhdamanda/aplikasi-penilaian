@@ -1,0 +1,188 @@
+@extends('layouts.app')
+
+@section('title', 'Tambah Mata Pelajaran')
+
+@push('styles')
+<style>
+    .mapel-banner-ncp {
+        background-color: #123458;
+        color: #F7F6E5;
+        border: 1.5px solid #0b223a;
+        border-bottom: 4px solid #F472B6;
+        border-radius: 18px;
+        padding: 18px 22px;
+        box-shadow: 0 12px 26px rgba(18, 52, 88, 0.1);
+    }
+
+    .mapel-pill-ncp {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background-color: #FCE7F3;
+        color: #9D174D;
+        font-size: 0.72rem;
+        font-weight: 800;
+        padding: 3px 10px;
+        border-radius: 999px;
+        text-transform: uppercase;
+        letter-spacing: 0.35px;
+    }
+
+    .mapel-card-ncp {
+        background-color: #FFFDF7;
+        border: 1.5px solid #E5E1C5;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 24px rgba(18, 52, 88, 0.06);
+    }
+
+    .mapel-card-header-navy {
+        background-color: #123458 !important;
+        color: #F7F6E5 !important;
+        border-bottom: 3px solid #F472B6 !important;
+        padding: 13px 20px;
+        font-weight: 700;
+        font-size: 0.96rem;
+    }
+
+    .mapel-label-ncp {
+        color: #123458;
+        font-weight: 700;
+        font-size: 0.88rem;
+        margin-bottom: 6px;
+    }
+
+    .mapel-input-ncp {
+        background-color: #FFFFFF;
+        border: 1.5px solid #DFDAA8;
+        border-radius: 10px;
+        padding: 10px 14px;
+        color: #123458;
+        font-size: 0.95rem;
+    }
+
+    .mapel-input-ncp:focus {
+        border-color: #DB2777;
+        box-shadow: 0 0 0 0.22rem rgba(219, 39, 119, 0.14);
+    }
+
+    .btn-kembali-mapel {
+        background-color: #F7F6E5;
+        color: #123458;
+        border: 1.5px solid #DFDAA8;
+        border-radius: 10px;
+        font-weight: 700;
+        padding: 8px 18px;
+        transition: all 0.15s ease;
+    }
+
+    .btn-kembali-mapel:hover {
+        background-color: #FCE7F3;
+        color: #9D174D;
+        border-color: #F472B6;
+    }
+
+    .btn-simpan-mapel {
+        background-color: #123458;
+        color: #F7F6E5;
+        border: none;
+        border-bottom: 3px solid #F472B6;
+        border-radius: 10px;
+        font-weight: 700;
+        padding: 8px 20px;
+        transition: all 0.15s ease;
+    }
+
+    .btn-simpan-mapel:hover {
+        background-color: #1d4975;
+        color: #FFFFFF;
+        transform: translateY(-1px);
+    }
+</style>
+@endpush
+
+@section('content')
+<div class="mapel-banner-ncp d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <span class="mapel-pill-ncp mb-2">
+            <i class="bi bi-book-half"></i>
+            Mata Pelajaran
+        </span>
+        <h4 class="mb-0 fw-bold text-white">Tambah Mata Pelajaran</h4>
+        <small style="color: rgba(247, 246, 229, 0.84);">
+            Masukkan kode mapel, nama mata pelajaran, dan batas KKM
+        </small>
+    </div>
+
+    <a href="{{ route('mata-pelajarans.index') }}" class="btn btn-outline-light btn-sm fw-semibold rounded-3 px-3 py-2">
+        <i class="bi bi-arrow-left me-1"></i> Kembali
+    </a>
+</div>
+
+<div class="mapel-card-ncp">
+    <div class="mapel-card-header-navy">
+        Tambah Mata Pelajaran
+    </div>
+
+    <div class="p-4">
+        <form method="POST" action="{{ route('mata-pelajarans.store') }}">
+            @csrf
+
+            <div class="mb-3">
+                <label for="kode_mapel" class="form-label mapel-label-ncp">Kode Mapel</label>
+                <input
+                    id="kode_mapel"
+                    type="text"
+                    name="kode_mapel"
+                    value="{{ old('kode_mapel') }}"
+                    class="form-control mapel-input-ncp @error('kode_mapel') is-invalid @enderror"
+                    placeholder="Contoh: MTK-01"
+                    required
+                >
+                @error('kode_mapel')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="nama_mapel" class="form-label mapel-label-ncp">Nama Mata Pelajaran</label>
+                <input
+                    id="nama_mapel"
+                    type="text"
+                    name="nama_mapel"
+                    value="{{ old('nama_mapel') }}"
+                    class="form-control mapel-input-ncp @error('nama_mapel') is-invalid @enderror"
+                    placeholder="Contoh: Matematika"
+                    required
+                >
+                @error('nama_mapel')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-4">
+                <label for="kkm" class="form-label mapel-label-ncp">KKM</label>
+                <input
+                    id="kkm"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    max="100"
+                    name="kkm"
+                    value="{{ old('kkm', 75) }}"
+                    class="form-control mapel-input-ncp @error('kkm') is-invalid @enderror"
+                    required
+                >
+                @error('kkm')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+                <a href="{{ route('mata-pelajarans.index') }}" class="btn btn-kembali-mapel">Kembali</a>
+                <button type="submit" class="btn btn-simpan-mapel">Simpan</button>
+            </div>
+        </form>
+    </div>
+</div>
+@endsection
